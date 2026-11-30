@@ -1,6 +1,53 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/includes/config.php';
+
+// Safety-net 301 redirects for legacy indexed URLs (Google Search Console)
+$rawPath = trim((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: ''), '/');
+if (BASE_URL !== '' && strpos('/' . $rawPath, BASE_URL) === 0) {
+    $rawPath = trim(substr('/' . $rawPath, strlen(BASE_URL)), '/');
+}
+$lowerPath = strtolower($rawPath);
+
+$legacyRedirects = [
+    'portfolio' => site_url('work.php'),
+    'portfolio.php' => site_url('work.php'),
+    'portfolio/skb-construction-real-estate' => site_url('work.php#skb-construction'),
+    'portfolio/jwils-digital-ecosystem' => site_url('work.php#jwils-digital'),
+    'portfolio/new-land-travel-consult' => site_url('work.php#new-land-travel'),
+    'portfolio/excellent-cleaning-ltd' => site_url('work.php#excellent-cleaning'),
+    'projects' => site_url('work.php'),
+    'projects.php' => site_url('work.php'),
+    'experience' => site_url('about.php'),
+    'experience.php' => site_url('about.php'),
+    'cv' => site_url('about.php'),
+    'resume' => site_url('about.php'),
+    'skills' => site_url('capabilities.php'),
+    'skills.php' => site_url('capabilities.php'),
+    'insights' => site_url('about.php'),
+    'insights.php' => site_url('about.php'),
+    'insights/how-ai-tools-speed-up-development-workflow' => site_url('about.php'),
+    'insights/optimizing-wordpress-sites-for-ghana-businesses' => site_url('about.php'),
+    'blog' => site_url('about.php'),
+    'blog.php' => site_url('about.php'),
+    'pricing' => site_url('packages.php'),
+    'pricing.php' => site_url('packages.php')
+];
+
+if (isset($legacyRedirects[$lowerPath])) {
+    header('Location: ' . $legacyRedirects[$lowerPath], true, 301);
+    exit;
+}
+if (strpos($lowerPath, 'portfolio/') === 0 || strpos($lowerPath, 'projects/') === 0) {
+    header('Location: ' . site_url('work.php'), true, 301);
+    exit;
+}
+if (strpos($lowerPath, 'insights/') === 0 || strpos($lowerPath, 'blog/') === 0) {
+    header('Location: ' . site_url('about.php'), true, 301);
+    exit;
+}
+
 http_response_code(404);
 
 $pageTitle = 'Page Not Found (404) — Engineer Baah | Creative Engineer';

@@ -48,6 +48,22 @@ AddDefaultCharset UTF-8
     # Block direct external access to internal PHP partials and data directory
     RewriteRule ^(includes|data)/ - [F,L]
 
+    # =========================================================================
+    # 301 Permanent Redirects for Legacy Indexed URLs (Google Search Console)
+    # =========================================================================
+    RewriteRule ^portfolio/skb-construction-real-estate/?$ /work.php#skb-construction [R=301,NE,L]
+    RewriteRule ^portfolio/jwils-digital-ecosystem/?$ /work.php#jwils-digital [R=301,NE,L]
+    RewriteRule ^portfolio/new-land-travel-consult/?$ /work.php#new-land-travel [R=301,NE,L]
+    RewriteRule ^portfolio/excellent-cleaning-ltd/?$ /work.php#excellent-cleaning [R=301,NE,L]
+    RewriteRule ^portfolio(/.*)?$ /work.php [R=301,L]
+    RewriteRule ^projects(/.*)?$ /work.php [R=301,L]
+    RewriteRule ^experience(\.php)?/?$ /about.php [R=301,L]
+    RewriteRule ^(cv|resume)/?$ /about.php [R=301,L]
+    RewriteRule ^skills(\.php)?/?$ /capabilities.php [R=301,L]
+    RewriteRule ^insights(/.*)?$ /about.php [R=301,L]
+    RewriteRule ^blog(/.*)?$ /about.php [R=301,L]
+    RewriteRule ^pricing(\.php)?/?$ /packages.php [R=301,L]
+
     # If file or directory exists, serve directly
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
